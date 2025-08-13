@@ -183,19 +183,19 @@ def VideoSearch(query):
 
     return(results)
 
-search_model = ChatOpenAI(model = 'gpt-4-0125-preview')
-p = ChatPromptTemplate.from_messages([
-    ('system','Based on the user query create a another query which asks for podcasts, vidoes and articles on topics which user mentioned in the query '),
-    ('user','{input}')
-])
+# search_model = ChatOpenAI(model = 'gpt-4-0125-preview')
+# p = ChatPromptTemplate.from_messages([
+#     ('system','Based on the user query create a another query which asks for podcasts, vidoes and articles on topics which user mentioned in the query '),
+#     ('user','{input}')
+# ])
 
-ain = p|search_model|StrOutputParser()
+# ain = p|search_model|StrOutputParser()
 
-@tool("chain_tool")
-def QueryModification(query):
-    """Call this function when user need to get its query modified """
-    x = {"input":query}
-    return ain.invoke(x)
+# @tool("chain_tool")
+# def QueryModification(query):
+#     """Call this function when user need to get its query modified """
+#     x = {"input":query}
+#     return ain.invoke(x)
 
 
 functions = [
